@@ -1,0 +1,340 @@
+* {
+    margin: 0;
+    padding: 0;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0a0a0a;
+    background: -webkit-gradient(radial, center center, 0px, center center, 100%, color-stop(0%, #1a1a2e), color-stop(100%, #16213e));
+    background: -webkit-radial-gradient(center, ellipse cover, #1a1a2e 0%, #16213e 100%);
+    background: -moz-radial-gradient(center, ellipse cover, #1a1a2e 0%, #16213e 100%);
+    background: -ms-radial-gradient(center, ellipse cover, #1a1a2e 0%, #16213e 100%);
+    background: -o-radial-gradient(center, ellipse cover, #1a1a2e 0%, #16213e 100%);
+    background: radial-gradient(ellipse at center, #1a1a2e 0%, #16213e 100%);
+}
+
+/* Контейнер для всього контенту */
+.content-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.love-text {
+    position: absolute;
+    top: 45%; /* Трохи вище центру */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 20;
+    pointer-events: none;
+    font-family: 'Montserrat', sans-serif;
+    text-shadow: 0 0 20px rgba(255, 0, 128, 0.8), 0 0 40px rgba(255, 0, 128, 0.5);
+    animation: textPulse 2s ease-in-out infinite;
+    width: 90%; /* Обмеження ширини */
+    max-width: 600px;
+}
+
+.love-text h1 {
+    font-size: clamp(28px, 8vw, 48px); /* Адаптивний розмір */
+    color: #fff;
+    margin: 0;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: 2px;
+    background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(255, 107, 107, 0.5);
+    word-break: break-word; /* Перенос слів */
+}
+
+.love-text p {
+    font-size: clamp(20px, 6vw, 32px); /* Адаптивний розмір */
+    color: #fff;
+    margin: 5px 0 0;
+    font-weight: 400;
+    opacity: 0.95;
+    background: linear-gradient(45deg, #ffd93d, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(255, 217, 61, 0.5);
+    word-break: break-word;
+}
+
+@keyframes textPulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        filter: brightness(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.05);
+        filter: brightness(1.2);
+    }
+}
+
+.controls {
+    position: absolute;
+    bottom: 20px; /* Зменшено відступ */
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 30;
+    padding: 0 15px; /* Додано відступи з боків */
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.toggle-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 107, 107, 0.6);
+    color: white;
+    padding: 12px 25px;
+    font-size: clamp(14px, 4vw, 18px); /* Адаптивний розмір */
+    border-radius: 40px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
+    letter-spacing: 1px;
+    max-width: 280px; /* Максимальна ширина кнопки */
+    width: auto;
+    min-width: 180px; /* Мінімальна ширина */
+    white-space: nowrap; /* Забороняємо перенос тексту */
+    overflow: hidden;
+    text-overflow: ellipsis; /* Додаємо три крапки якщо текст не влазить */
+}
+
+.toggle-btn:hover {
+    background: rgba(255, 107, 107, 0.25);
+    border-color: #ff6b6b;
+    box-shadow: 0 0 30px rgba(255, 107, 107, 0.6);
+    transform: scale(1.05);
+}
+
+.toggle-btn:active {
+    transform: scale(0.95);
+}
+
+/* Додаємо ефект зірок на фоні */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Медіазапити для різних пристроїв - оптимізовано */
+@media screen and (max-width: 480px) {
+    .love-text {
+        top: 42%; /* Трохи вище для маленьких екранів */
+    }
+    
+    .love-text h1 {
+        font-size: 26px; /* Фіксований розмір для маленьких */
+    }
+    
+    .love-text p {
+        font-size: 22px;
+    }
+    
+    .toggle-btn {
+        padding: 10px 20px;
+        min-width: 150px;
+        font-size: 14px;
+        bottom: 15px;
+    }
+}
+
+@media screen and (max-width: 380px) {
+    .love-text {
+        top: 40%;
+    }
+    
+    .love-text h1 {
+        font-size: 22px;
+    }
+    
+    .love-text p {
+        font-size: 18px;
+        margin-top: 3px;
+    }
+    
+    .toggle-btn {
+        padding: 8px 16px;
+        min-width: 130px;
+        font-size: 12px;
+        bottom: 12px;
+    }
+    
+    .controls {
+        bottom: 15px;
+    }
+}
+
+/* Для дуже маленьких екранів */
+@media screen and (max-width: 280px) {
+    .love-text h1 {
+        font-size: 18px;
+    }
+    
+    .love-text p {
+        font-size: 16px;
+    }
+    
+    .toggle-btn {
+        padding: 6px 12px;
+        min-width: 110px;
+        font-size: 11px;
+    }
+}
+
+/* Для низьких екранів */
+@media screen and (max-height: 600px) {
+    .love-text {
+        top: 40%;
+    }
+    
+    .love-text h1 {
+        font-size: 24px;
+    }
+    
+    .love-text p {
+        font-size: 20px;
+    }
+    
+    .controls {
+        bottom: 10px;
+    }
+    
+    .toggle-btn {
+        padding: 8px 16px;
+    }
+}
+
+@media screen and (max-height: 480px) {
+    .love-text {
+        top: 35%;
+    }
+    
+    .love-text h1 {
+        font-size: 20px;
+    }
+    
+    .love-text p {
+        font-size: 16px;
+    }
+    
+    .toggle-btn {
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+}
+
+/* Для ландшафтної орієнтації */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+    .love-text {
+        top: 35%;
+    }
+    
+    .love-text h1 {
+        font-size: 20px;
+    }
+    
+    .love-text p {
+        font-size: 16px;
+    }
+    
+    .controls {
+        bottom: 10px;
+    }
+    
+    .toggle-btn {
+        padding: 5px 12px;
+        font-size: 11px;
+        min-width: 120px;
+    }
+}
+
+/* Для планшетів */
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+    .love-text h1 {
+        font-size: 42px;
+    }
+    
+    .love-text p {
+        font-size: 32px;
+    }
+    
+    .toggle-btn {
+        padding: 14px 30px;
+        font-size: 18px;
+    }
+}
+
+/* Для великих екранів */
+@media screen and (min-width: 1200px) {
+    .love-text h1 {
+        font-size: 56px;
+    }
+    
+    .love-text p {
+        font-size: 40px;
+    }
+    
+    .toggle-btn {
+        padding: 16px 40px;
+        font-size: 20px;
+    }
+}
+
+/* Для забезпечення видимості на всіх пристроях */
+@media screen and (max-height: 400px) and (orientation: landscape) {
+    .love-text {
+        top: 30%;
+    }
+    
+    .love-text h1 {
+        font-size: 18px;
+    }
+    
+    .love-text p {
+        font-size: 14px;
+    }
+    
+    .controls {
+        bottom: 5px;
+    }
+}
